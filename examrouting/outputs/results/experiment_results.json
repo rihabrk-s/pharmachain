@@ -1,0 +1,316 @@
+{
+  "data": {
+    "n_obs": 5840,
+    "stats": {
+      "urgent": {
+        "count": 5840.0,
+        "mean": 53.48,
+        "std": 13.27,
+        "min": 17.0,
+        "25%": 45.0,
+        "50%": 53.0,
+        "75%": 61.0,
+        "max": 173.0
+      },
+      "refrigere": {
+        "count": 5840.0,
+        "mean": 33.86,
+        "std": 11.68,
+        "min": 4.0,
+        "25%": 25.0,
+        "50%": 34.0,
+        "75%": 42.0,
+        "max": 109.0
+      },
+      "classique": {
+        "count": 5840.0,
+        "mean": 104.78,
+        "std": 21.1,
+        "min": 40.0,
+        "25%": 90.0,
+        "50%": 105.0,
+        "75%": 119.0,
+        "max": 275.0
+      }
+    },
+    "regimes": {
+      "urgent": "multiplicative",
+      "refrigere": "multiplicative",
+      "classique": "multiplicative"
+    },
+    "adf": {
+      "urgent": 0.0,
+      "refrigere": 0.0764,
+      "classique": 0.0
+    },
+    "outliers": {
+      "urgent": {
+        "z": 68,
+        "iqr": 109
+      },
+      "refrigere": {
+        "z": 32,
+        "iqr": 40
+      },
+      "classique": {
+        "z": 11,
+        "iqr": 15
+      }
+    },
+    "resilience": {
+      "urgent": 22.9,
+      "refrigere": 21.4,
+      "classique": 37.7
+    }
+  },
+  "fig_series": "outputs\\figures\\01_series.png",
+  "deep_learning": {
+    "SimpleRNN": {
+      "metrics": {
+        "RMSE": 8.402,
+        "MAE": 5.7,
+        "MAPE": 11.02
+      },
+      "train_time_s": 14.9
+    },
+    "LSTM": {
+      "metrics": {
+        "RMSE": 9.046,
+        "MAE": 6.237,
+        "MAPE": 12.255
+      },
+      "train_time_s": 8.4
+    }
+  },
+  "fig_loss": "outputs\\figures\\02_loss.png",
+  "hpo": {
+    "manuelle": {
+      "metrics": {
+        "RMSE": 9.046,
+        "MAE": 6.237,
+        "MAPE": 12.255
+      },
+      "config": {
+        "hidden_size": 32,
+        "num_layers": 1,
+        "dropout": 0.1,
+        "learning_rate": 0.001
+      }
+    },
+    "classique": {
+      "metrics": {
+        "RMSE": 8.306,
+        "MAE": 5.553,
+        "MAPE": 10.731
+      },
+      "config": {
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.15427033152408348,
+        "learning_rate": 0.0015304852121831463
+      }
+    },
+    "agentique": {
+      "metrics": {
+        "RMSE": 8.336,
+        "MAE": 5.571,
+        "MAPE": 10.826
+      },
+      "config": {
+        "hidden_size": 32,
+        "num_layers": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.005
+      }
+    }
+  },
+  "fig_hpo": "outputs\\figures\\03_hpo.png",
+  "routing": {
+    "n_orders": 28,
+    "ACO": {
+      "cost": 729.8,
+      "distance": 64.2,
+      "time": 102.3,
+      "sla": 0.0,
+      "vehicles": 8,
+      "valid": true,
+      "time_s": 0.8
+    },
+    "AG": {
+      "cost": 738.6,
+      "distance": 65.4,
+      "time": 105.6,
+      "sla": 0.0,
+      "vehicles": 8,
+      "valid": true,
+      "time_s": 0.3
+    },
+    "best": "ACO"
+  },
+  "fig_conv": "outputs\\figures\\04_convergence.png",
+  "carbon": {
+    "total_co2e_kg": 11.458,
+    "mode": "MODE DEMONSTRATION LOCAL (facteurs documentes)",
+    "referentials": {
+      "ADEME": 11.458,
+      "DEFRA": 12.577,
+      "EPA": 13.345,
+      "EXIOBASE": 14.112,
+      "IEA": 12.161
+    },
+    "selected": "ADEME",
+    "per_fleet": {
+      "urgent": 2.223,
+      "refrigere": 5.222,
+      "classique": 4.013
+    }
+  },
+  "fig_co2": "outputs\\figures\\05_co2.png",
+  "twin": {
+    "nominal": {
+      "timing_min": 102.3,
+      "distance_km": 64.2,
+      "sla_urgent_pct": 100.0,
+      "cold_integrity_pct": 100.0,
+      "co2_kg": 11.458,
+      "occupancy_pct": 79.7,
+      "otif_pct": 100.0,
+      "resilience": 98.0,
+      "exposed_cold": 0,
+      "n_orders": 28,
+      "makespan_min": 24.1,
+      "cumulative_delay_min": 0.0
+    },
+    "scenarios": [
+      {
+        "name": "Congestion routiere",
+        "perturbed": {
+          "timing_min": 130.3,
+          "distance_km": 82.1,
+          "sla_urgent_pct": 100.0,
+          "cold_integrity_pct": 100.0,
+          "co2_kg": 14.458,
+          "occupancy_pct": 79.7,
+          "otif_pct": 100.0,
+          "resilience": 98.0,
+          "exposed_cold": 0,
+          "n_orders": 28,
+          "makespan_min": 32.3,
+          "cumulative_delay_min": 0.0
+        },
+        "reacted": {
+          "timing_min": 127.3,
+          "distance_km": 80.6,
+          "sla_urgent_pct": 100.0,
+          "cold_integrity_pct": 100.0,
+          "co2_kg": 13.899,
+          "occupancy_pct": 79.7,
+          "otif_pct": 100.0,
+          "resilience": 98.0,
+          "exposed_cold": 0,
+          "n_orders": 28,
+          "makespan_min": 29.3,
+          "cumulative_delay_min": 0.0
+        },
+        "reaction": "Re-sequencement local (2-opt) - axe 'Avenue Mohammed V (centre)'"
+      },
+      {
+        "name": "Routes coupees / travaux",
+        "perturbed": {
+          "timing_min": 187.9,
+          "distance_km": 115.0,
+          "sla_urgent_pct": 100.0,
+          "cold_integrity_pct": 100.0,
+          "co2_kg": 22.628,
+          "occupancy_pct": 79.7,
+          "otif_pct": 100.0,
+          "resilience": 98.0,
+          "exposed_cold": 0,
+          "n_orders": 28,
+          "makespan_min": 62.1,
+          "cumulative_delay_min": 0.0
+        },
+        "reacted": {
+          "timing_min": 162.9,
+          "distance_km": 101.9,
+          "sla_urgent_pct": 100.0,
+          "cold_integrity_pct": 100.0,
+          "co2_kg": 18.409,
+          "occupancy_pct": 79.7,
+          "otif_pct": 100.0,
+          "resilience": 98.0,
+          "exposed_cold": 0,
+          "n_orders": 28,
+          "makespan_min": 43.4,
+          "cumulative_delay_min": 0.0
+        },
+        "reaction": "Reroutage (axe coupe : 'Avenue Al Jamia Al Arabia')"
+      },
+      {
+        "name": "Incident chaine du froid",
+        "perturbed": {
+          "timing_min": 102.3,
+          "distance_km": 64.2,
+          "sla_urgent_pct": 100.0,
+          "cold_integrity_pct": 0.0,
+          "co2_kg": 11.458,
+          "occupancy_pct": 79.7,
+          "otif_pct": 67.9,
+          "resilience": 59.9,
+          "exposed_cold": 9,
+          "n_orders": 28,
+          "makespan_min": 24.1,
+          "cumulative_delay_min": 0.0
+        },
+        "reacted": {
+          "timing_min": 102.3,
+          "distance_km": 64.2,
+          "sla_urgent_pct": 100.0,
+          "cold_integrity_pct": 100.0,
+          "co2_kg": 11.458,
+          "occupancy_pct": 79.7,
+          "otif_pct": 100.0,
+          "resilience": 98.0,
+          "exposed_cold": 0,
+          "n_orders": 28,
+          "makespan_min": 24.1,
+          "cumulative_delay_min": 0.0
+        },
+        "reaction": "Transfert vers vehicule frigorifique de secours (reserve)"
+      },
+      {
+        "name": "Vague de commandes urgentes",
+        "perturbed": {
+          "timing_min": 187.7,
+          "distance_km": 128.2,
+          "sla_urgent_pct": 100.0,
+          "cold_integrity_pct": 100.0,
+          "co2_kg": 16.067,
+          "occupancy_pct": 77.9,
+          "otif_pct": 100.0,
+          "resilience": 97.8,
+          "exposed_cold": 0,
+          "n_orders": 44,
+          "makespan_min": 28.9,
+          "cumulative_delay_min": 0.0
+        },
+        "reacted": {
+          "timing_min": 187.7,
+          "distance_km": 128.2,
+          "sla_urgent_pct": 100.0,
+          "cold_integrity_pct": 100.0,
+          "co2_kg": 16.067,
+          "occupancy_pct": 77.9,
+          "otif_pct": 100.0,
+          "resilience": 97.8,
+          "exposed_cold": 0,
+          "n_orders": 44,
+          "makespan_min": 24.1,
+          "cumulative_delay_min": 0.0
+        },
+        "reaction": "Reallocation \u00e9quilibr\u00e9e + 2 v\u00e9hicule(s) de r\u00e9serve mobilis\u00e9(s)"
+      }
+    ]
+  },
+  "fig_resilience": "outputs\\figures\\06_resilience.png"
+}
